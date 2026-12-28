@@ -59,9 +59,9 @@ class DemoHandler(BaseHTTPRequestHandler):
             "operationId": "demo-operation", "idempotencyKey": key,
             "adjustedPlatforms": [],
             "notes": [{
-                "id": "demo-note", "platform": "SUBSTACK", "status": "NATIVE_SCHEDULED",
+                "id": "demo-note", "platform": "SUBSTACK", "status": "PENDING",
                 "scheduledFor": note["scheduledFor"], "postedAt": None,
-                "postUrl": None, "externalPostId": "demo-native-draft", "error": None,
+                "postUrl": None, "externalPostId": None, "error": None,
             }],
         }
         self.server.records[key] = (note, result)
