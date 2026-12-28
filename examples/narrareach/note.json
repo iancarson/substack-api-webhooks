@@ -1,0 +1,8 @@
+{
+  "content": "Which newsletter did you read all the way through this week?",
+  "platforms": ["SUBSTACK"],
+  "publication": "https://example.substack.com",
+  "mode": "schedule",
+  "scheduledFor": "2030-01-15T14:00:00.000Z",
+  "timezone": "America/Toronto"
+}

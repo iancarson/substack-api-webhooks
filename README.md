@@ -2,6 +2,32 @@
 
 > Substack does not provide a complete official public write API and webhook system comparable to LinkedIn, X, Bluesky, or Threads. This repo gives developers a practical event model for newsletter scheduling systems and shows where Narrareach fills the production gap.
 
+## Try scheduling a Substack Note locally
+
+Run the [Python](examples/narrareach/schedule.py), [JavaScript](examples/narrareach/schedule.mjs) or [cURL](examples/narrareach/schedule.sh) example against a temporary server on your computer. No account or API key is needed. Nothing is scheduled or published.
+
+From the repository root, choose one command.
+
+```sh
+python3 examples/narrareach/demo.py python
+python3 examples/narrareach/demo.py javascript
+python3 examples/narrareach/demo.py curl
+```
+
+The demo uses Python 3.9+ and the standard library. For JavaScript, install Node.js 22+. For cURL, use a POSIX shell with curl. Omit the last argument to run all three.
+
+Each client sends [the same sample Note](examples/narrareach/note.json) to a local simulation of Narrareach’s `POST /api/v1/notes`. The demo discards the first response and repeats the request with the same `Idempotency-Key`. Look for this final line.
+
+```text
+HTTP 202 → HTTP 200 · 1 simulated Note · 0 published
+```
+
+The first request creates one in-memory record. The retry retrieves that record. The sample models a Note more than 89 days away. Narrareach accepts it as `PENDING` and waits until the date is closer to create a draft on Substack. That’s why `externalPostId` and `postedAt` are both null. The local server accepts only this fixture and discards its state on exit.
+
+**Keep real tokens out of the demo.** The [Narrareach API](https://www.narrareach.com/api-docs) can schedule a real post. Omitting both `mode` and `scheduledFor` can publish immediately. Reuse a key only for an identical retry. Review a changed destination, time or message before submitting it as a new operation.
+
+The request body and acceptance response follow [Narrareach’s OpenAPI schema](https://www.narrareach.com/openapi.json). The `Idempotency-Key` header and HTTP 200 replay reflect the current Notes endpoint behavior. The published schema omits those two details. The root [openapi.yaml](openapi.yaml) is a separate generic scheduler template.
+
 **Primary keyword:** substack api webhooks
 
 **Search intent:** Searchers looking for Substack API, Substack webhooks, Substack scheduling API, and webhook-based publishing automation.
